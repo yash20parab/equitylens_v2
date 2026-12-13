@@ -2,25 +2,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
 <style>
-:root{color-scheme:dark;--line:#ffffff14;--mute:#9a9aa8;--up:#3ee6a0;--down:#ff6478}
-*{box-sizing:border-box}body{margin:0;background:#000;color:#f5f5f8;font:15px/1.6 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(45vw 45vw at 8% 0,#3147b855,transparent 70%),radial-gradient(40vw 40vw at 95% 35%,#7a2f9e40,transparent 70%),radial-gradient(45vw 40vw at 40% 105%,#0d7f7440,transparent 70%)}
-.glass,.stat,button,input,select,header{background:linear-gradient(135deg,#ffffff17,#ffffff06 55%,#ffffff0d);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #ffffff0a,0 10px 30px #0006;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
-header{position:sticky;top:12px;z-index:5;margin:12px 3vw 0;padding:10px 12px 10px 24px;border-radius:99px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.04em}h2{margin:0 0 12px;font-size:18px}section{margin-top:28px}main{padding:28px 3vw;max-width:1500px;margin:auto}
-button,input,select{font:inherit;color:inherit;border-radius:99px;padding:9px 18px}option{background:#111}
-button{cursor:pointer;font-weight:600;transition:transform .2s,background .2s}button:hover{transform:translateY(-1px);border-color:#ffffff4d}button.on{background:#f5f5f8e6;color:#000}:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.search{width:min(560px,100%);font-size:18px;padding:14px 24px}
-.glass{border-radius:26px;padding:20px;min-width:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.grid.four{grid-template-columns:repeat(4,1fr)}.grid.six{grid-template-columns:repeat(6,1fr);margin-top:12px}
-.stat{border-radius:22px;padding:16px 20px;color:var(--mute);min-width:0}.stat b{display:block;color:#f5f5f8;font-size:22px;overflow-wrap:anywhere}.four .stat b{font-size:28px}.stat b.up,.up{color:var(--up)}.stat b.down,.down{color:var(--down)}
-@media(max-width:1100px){.grid.six{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.grid.four,.grid.six{grid-template-columns:repeat(2,1fr)}.four .stat b{font-size:21px}header{border-radius:28px}}
-.price{font-size:clamp(44px,8vw,88px);font-weight:800;letter-spacing:-.05em;line-height:1.1}
-.scroll{overflow-x:auto;padding:6px 8px}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:13px 14px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mute);font-weight:600}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px}.feed{max-height:520px;overflow:auto}
-a{color:inherit;text-decoration:none}.news{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.news:hover{color:var(--up)}small,p{color:var(--mute)}
+:root{color-scheme:dark;--line:#222228;--mute:#8d8d99;--up:#2fd08a;--down:#ff5468}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#f4f4f6;font:15px/1.6 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:18px 4vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:#000d;backdrop-filter:blur(10px);z-index:5}
+h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.04em}main{padding:28px 4vw;max-width:1500px;margin:auto}h2{margin:36px 0 12px;font-size:19px}
+button,input,select{font:inherit;color:inherit;background:#0c0c0f;border:1px solid var(--line);border-radius:10px;padding:9px 15px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#777}button.on{background:#f4f4f6;color:#000}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.search{width:min(560px,100%);font-size:18px;padding:14px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:1px solid var(--line)}
+.stat{padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute)}.stat b{display:block;color:#f4f4f6;font-size:22px}
+.price{font-size:clamp(44px,8vw,88px);font-weight:800;letter-spacing:-.05em;line-height:1.1}.up{color:var(--up)}.down{color:var(--down)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:right}
+a{color:inherit;text-decoration:none}.news{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.news:hover{color:var(--up)}small,p{color:var(--mute)}
 </style></head><body>
-<header><h1>EquityLens</h1><nav class="row"><button data-v="home">Stocks</button><button data-v="market">Market heatmap</button><button data-v="portfolio">Portfolio</button></nav><div class="row" id="acct"></div></header>
+<header><h1>EquityLens</h1><nav class="row"><button data-v="home">Stocks</button><button data-v="market">Market heatmap</button><button data-v="portfolio">Portfolio</button><button data-v="news">News</button></nav></header>
 <main id="m"></main>
 <script>
 const $=s=>document.querySelector(s),m=$('#m');let syms=[],view='home',who=null,range='1y',timer;
@@ -30,7 +25,7 @@ const big=v=>v==null?null:v>=1e7?fmt(v/1e7)+' Cr':fmt(v);
 async function api(url,data){const r=await fetch(url,data&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({error:'Server unavailable. Try again.'}));if(!r.ok||j.error)throw Error(j.error);return j}
 const stats=o=>'<div class="grid">'+Object.entries(o).filter(x=>x[1]!=null).map(([k,v])=>`<div class="stat">${k}<b>${fmt(v)}</b></div>`).join('')+'</div>';
 const options=()=>`<datalist id="syms">${syms.map(s=>`<option value="${esc(s)}">`).join('')}</datalist>`;
-const layout=h=>({height:h,paper_bgcolor:'transparent',plot_bgcolor:'transparent',font:{color:'#aaa',family:'Manrope'},margin:{t:20,l:50,r:10,b:40},xaxis:{gridcolor:'#17171b',rangeslider:{visible:false}},yaxis:{gridcolor:'#17171b'},legend:{orientation:'h'},hovermode:'x unified'});
+const layout=h=>({height:h,paper_bgcolor:'#000',plot_bgcolor:'#000',font:{color:'#aaa',family:'Manrope'},margin:{t:20,l:50,r:10,b:40},xaxis:{gridcolor:'#17171b',rangeslider:{visible:false}},yaxis:{gridcolor:'#17171b'},legend:{orientation:'h'},hovermode:'x unified'});
 const plot=(id,data,l)=>Plotly.react(id,data,l,{responsive:true,displaylogo:false});
 const fail=e=>{const x=$('#msg');x?x.textContent=e.message:m.innerHTML=`<p>${esc(e.message)}</p>`};
 
@@ -52,30 +47,23 @@ async market(){const rows=await api('/api/heatmap');if(view!='market')return;
  m.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const s=sectors[i];on.has(s)?on.delete(s):on.add(s);b.classList.toggle('on');draw()});
  draw();timer=setInterval(async()=>{try{data=await api('/api/heatmap');draw()}catch{}},300000)},
 async portfolio(){if(!who)return login();
- m.innerHTML=`<div class="glass"><div class="row"><input id="t" list="syms" placeholder="Symbol">${options()}<input id="n" type="number" min="1" placeholder="Shares"><input id="p" type="number" min="0" placeholder="Buy price ₹"><button data-a="add">Add stock</button><button data-a="remove">Remove shares</button><button data-a="clear">Clear portfolio</button><select id="r" aria-label="Timeframe">${['1mo','3mo','6mo','1y','ytd'].map(x=>`<option ${x==range?'selected':''}>${x}</option>`).join('')}</select></div></div><p id="msg"></p><div id="out"><p>Loading your portfolio…</p></div>`;
+ m.innerHTML=`<div class="row"><input id="t" list="syms" placeholder="Symbol">${options()}<input id="n" type="number" min="1" placeholder="Shares"><input id="p" type="number" min="0" placeholder="Buy price ₹"><button data-a="add">Add stock</button><button data-a="remove">Remove shares</button><button data-a="clear">Clear portfolio</button><button id="bye">Log out ${esc(who)}</button></div><p id="msg"></p><div class="row">Timeframe <select id="r">${['1mo','3mo','6mo','1y','ytd'].map(x=>`<option ${x==range?'selected':''}>${x}</option>`).join('')}</select></div><div id="out"><p>Loading…</p></div>`;
  $('#r').onchange=e=>{range=e.target.value;show('portfolio')};
+ $('#bye').onclick=async()=>{await api('/api/logout',{});who=null;show('portfolio')};
  m.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;if(a=='clear'&&!confirm('Delete every holding?'))return;try{await api('/api/portfolio',{action:a,ticker:$('#t').value.toUpperCase(),shares:$('#n').value,price:$('#p').value});show('portfolio')}catch(e){fail(e)}});
- const out=$('#out'),d=await api('/api/analysis?range='+range);if(!out.isConnected)return;
- if(!d.rows.length)return out.innerHTML='<p>Add your first stock to see metrics, AI analysis and news.</p>';
- const S=d.stats,sign=v=>v<0?'down':'up',card=(k,v,c='')=>`<div class="stat">${k}<b class="${c}">${v}</b></div>`,rs=v=>'₹'+fmt(v),pc=v=>v==null?'–':fmt(v)+'%';
- const cols=['Ticker','Shares','Buy price','Price','Value','P/L','Beta','CAPM %','Div yield %','Day range %','vs Nifty %','Breakeven days'];
- out.innerHTML=`<div class="grid four">${card('Current value',rs(S['Value ₹']))}${card('Invested',rs(S['Invested ₹']))}${card('Profit / loss',rs(S['P/L ₹'])+' <small>'+pc(S['P/L %'])+'</small>',sign(S['P/L ₹']))}${card('Return, '+range,pc(S['Return %']),sign(S['Return %']))}</div>
- <div class="grid six">${card('Nifty return',pc(S['Nifty return %']))}${card('Beta',fmt(S.Beta))}${card('CAPM return',pc(S['CAPM %']))}${card('Dividend yield',pc(S['Div yield %']))}${card('Tracking error',pc(S['Tracking error %']))}${card('Correlation',fmt(S.Correlation))}</div>
- <section><h2>Holdings</h2><div class="glass scroll"><table><tr>${cols.map(x=>`<th>${x}</th>`).join('')}</tr>${d.rows.map(r=>`<tr><td><b>${esc(r.Ticker)}</b><br><small>${esc(r.Sector)}</small></td>${cols.slice(1).map(x=>`<td class="${x=='P/L'?sign(r[x]):''}">${fmt(r[x])}</td>`).join('')}</tr>`).join('')}</table></div></section>
- <section class="two"><div class="glass feed"><h2>AI analysis</h2><div id="ait" style="white-space:pre-wrap">Analysing your portfolio…</div></div><div class="glass feed"><h2>News on your stocks</h2><div id="news">Loading headlines…</div></div></section>
- <section class="glass"><h2>Portfolio vs Nifty 50</h2><div id="c1"></div></section><section class="glass"><h2>Price performance, rebased to 100</h2><div id="c2"></div></section><section class="glass"><h2>Profit and loss by stock</h2><div id="c3"></div></section>`;
+ const d=await api('/api/analysis?range='+range),out=$('#out');if(!out)return;
+ if(!d.rows.length)return out.innerHTML='<p>Add your first stock above to see the analysis.</p>';
+ const k=Object.keys(d.rows[0]);
+ out.innerHTML=stats(d.stats)+`<h2>Holdings</h2><div class="scroll"><table><tr>${k.map(x=>`<th>${x}</th>`).join('')}</tr>${d.rows.map(r=>`<tr>${k.map(x=>`<td class="${x=='P/L'?(r[x]<0?'down':'up'):''}">${fmt(r[x])}</td>`).join('')}</tr>`).join('')}</table></div><h2>AI insights</h2><button id="ai">Analyse with Gemini</button><div id="ait" style="white-space:pre-wrap"></div><h2>Portfolio vs Nifty 50</h2><div id="c1"></div><h2>Price performance, rebased to 100</h2><div id="c2"></div><h2>Profit and loss by stock</h2><div id="c3"></div>`;
  const lines=o=>Object.entries(o).map(([name,s])=>({name,...s,mode:'lines'}));
- plot('c1',lines(d.compare),layout(340));plot('c2',lines(d.stocks),layout(340));
- plot('c3',[{type:'bar',x:d.rows.map(r=>r.Ticker),y:d.rows.map(r=>r['P/L']),marker:{color:d.rows.map(r=>r['P/L']<0?'#ff6478':'#3ee6a0')}}],layout(300));
- const ai=$('#ait'),feed=$('#news'),key=who+JSON.stringify(d.rows.map(r=>[r.Ticker,r.Shares,r['Buy price']]));
- const write=t=>ai.innerHTML=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
- if(memo[key])write(memo[key]);else api('/api/insights',{}).then(x=>write(memo[key]=x.text)).catch(e=>ai.textContent=e.message);
- api('/api/news').then(n=>feed.innerHTML=n.map(x=>`<a class="news" target="_blank" rel="noopener" href="${/^https?:/.test(x.link)?esc(x.link):'#'}"><b>${esc(x.title)}</b><br><small>${esc(x.ticker)}, ${esc(x.source)}</small></a>`).join('')||'No recent headlines.').catch(e=>feed.textContent=e.message)}
+ plot('c1',lines(d.compare),layout(360));plot('c2',lines(d.stocks),layout(360));
+ plot('c3',[{type:'bar',x:d.rows.map(r=>r.Ticker),y:d.rows.map(r=>r['P/L']),marker:{color:d.rows.map(r=>r['P/L']<0?'#ff5468':'#2fd08a')}}],layout(300));
+ $('#ai').onclick=async e=>{const t=$('#ait');e.target.disabled=true;t.textContent='Analysing…';try{t.textContent=(await api('/api/insights',{})).text}catch(x){t.textContent=x.message}e.target.disabled=false}},
+async news(){if(!who)return login();const n=await api('/api/news');if(view!='news')return;
+ m.innerHTML=n.map(x=>`<a class="news" target="_blank" rel="noopener" href="${/^https?:/.test(x.link)?esc(x.link):'#'}"><b>${esc(x.title)}</b><br><small>${esc(x.ticker)}, ${esc(x.source)}</small></a>`).join('')||'<p>Add stocks to your portfolio to see their news.</p>'}
 };
-const memo={};
-function account(){$('#acct').innerHTML=who?`<small>${esc(who)}</small><button id="bye">Log out</button>`:'';if(who)$('#bye').onclick=async()=>{await api('/api/logout',{});who=null;account();show('portfolio')}}
-function login(){m.innerHTML=`<div class="glass"><h2>Log in to your portfolio</h2><div class="row"><input id="u" placeholder="Username"><input id="pw" type="password" placeholder="Password"><button data-m="login">Log in</button><button data-m="register">Create account</button></div><p id="msg"></p></div>`;
- m.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{try{who=(await api('/api/auth',{mode:b.dataset.m,username:$('#u').value,password:$('#pw').value})).user;account();show('portfolio')}catch(e){fail(e)}})}
+function login(){m.innerHTML=`<h2>Log in to your portfolio</h2><div class="row"><input id="u" placeholder="Username"><input id="pw" type="password" placeholder="Password"><button data-m="login">Log in</button><button data-m="register">Create account</button></div><p id="msg"></p>`;
+ m.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{try{who=(await api('/api/auth',{mode:b.dataset.m,username:$('#u').value,password:$('#pw').value})).user;show(view)}catch(e){fail(e)}})}
 async function stock(s){const out=$('#out');out.innerHTML='<p id="msg">Loading…</p>';
  try{const d=await api(`/api/stock/${encodeURIComponent(s)}?range=${range}`),i=d.info,pc=v=>v==null?null:v*100;
  out.innerHTML=`<h2>${esc(i.longName||s)}</h2><div class="price">₹${fmt(d.last)}</div><b class="${d.change<0?'down':'up'}">${fmt(d.change)}% today</b>
@@ -86,5 +74,5 @@ async function stock(s){const out=$('#out');out.innerHTML='<p id="msg">Loading�
  plot('v',[{type:'bar',x:d.x,y:d.volumes,marker:{color:'#3b4bb0'},name:'Volume'}],layout(200));
  out.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=b.dataset.r;stock(s)})}catch(e){out.innerHTML=`<p>${esc(e.message)}</p>`}}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-addEventListener('DOMContentLoaded',async()=>{show('home');try{[syms,{user:who}]=await Promise.all([api('/api/symbols'),api('/api/me')]);account();if(view=='home')show('home')}catch(e){fail(e)}});
+addEventListener('DOMContentLoaded',async()=>{show('home');try{[syms,{user:who}]=await Promise.all([api('/api/symbols'),api('/api/me')]);if(view=='home')show('home')}catch(e){fail(e)}});
 </script></body></html>
