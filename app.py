@@ -6,6 +6,7 @@ import requests, pandas as pd, yfinance as yf
 from flask import Flask, request, session, jsonify, abort
 
 app = Flask(__name__)
+app.json.sort_keys = False  # keep column order
 app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 app.config.update(SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=bool(os.getenv("RENDER")))
 
